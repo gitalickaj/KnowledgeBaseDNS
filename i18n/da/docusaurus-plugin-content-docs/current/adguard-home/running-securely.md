@@ -5,83 +5,105 @@ sidebar_position: 4
 
 Denne side indeholder en liste over yderligere anbefalinger, som fremmer sikkerheden i AdGuard Home.
 
-## Valg af serveradresser
+:::warning
 
-Første gang AdGuard Home startes, spørger den om, hvilken grænseflade der skal bruge til levering af alm. DNS. Den mest sikre og bekvemme mulighed afhænger af, hvorledes AdGuard Home ønskes kørt. Adresse(r) kan skiftes senere ved at stoppe AdGuard Home, redigere feltet `dns.bind_hosts` i opsætningsfilen og genstarte AdGuard Home.
-
-:::note
-
-UI'en giver pt. kun mulighed for at vælge én grænseflade, men der kan faktisk vælges flere adresser gennem opsætningsfilen. Vi vil forbedre UI'en i fremtidige udgivelser.
+AdGuard Home er primært designet til små hjemme- og kontornetværk. Det er muligt at køre den på en offentligt tilgængelig server, men den er ikke beregnet til at modstå tung trafik eller målrettede DDoS-angreb.
 
 :::
 
-Er det hensigten at køre AdGuard Home **kun på en computer,** vælg da loopback-enheden (også kaldet "localhost"). Den kaldes normalt `localhost`, `lo` eller noget lignende og har adressen `127.0.0.1`.
+## Choosing server addresses
 
-Planlægges AdGuard Home kørt på en **router på et lille isoleret netværk**, vælg da den lokalt leverede grænseflade. Navnene kan variere, men de indeholder normalt ordene 'wlan' eller 'wlp' og har en adresse begyndende med '192.168.'. Man bør nok også tilføje loopback-adressen, hvis software på selve routeren også skal bruge AdGuard Home.
-
-Er hensigten at køre AdGuard Home på en **offentligt tilgængelig server**, vil man sandsynligvis vælge indstillingen _Alle grænseflader_. Bemærk, at dette kan udsætte serveren for DDoS-angreb, så læs venligst afsnittene om adgangsindstillinger og hastighedsbegrænsning nedenfor.
-
-## Adgangsindstillinger
+The first time you start AdGuard Home, you will be asked which interface it should use to serve plain DNS. The most secure and convenient option depends on how you want to run AdGuard Home. You can change the address(es) later, by stopping your AdGuard Home, editing the `dns.bind_hosts` field in the configuration file, and restarting AdGuard Home.
 
 :::note
 
-Hvis AdGuard Home ikke er tilgængelig udefra, kan dette afsnit overspringes.
+The UI currently only allows you to select one interface, but you can actually select multiple addresses through the configuration file. We will be improving the UI in future releases.
 
 :::
 
-Nederst på siden _Indstillinger_ → _DNS-indstillinger_ findes afsnittet _Adgangsindstillinger_. Disse indstillinger muliggør enten at udelukke klienter kendt for at misbruge AdGuard Home-instansen, eller at aktivere Hvidlistetilstanden. Hvidlistetilstanden anbefales til offentlig brug, hvor antallet af klienter er kendt, og alle klienterne er i stand til at bruge sikker DNS.
+If you intend to run AdGuard Home on **your computer only,** select the loopback device (also known as “localhost”). It is usually called `localhost`, `lo`, or something similar and has the address `127.0.0.1`.
 
-For at aktivere Hvidlistetilstanden, angiv [ClientIDs][cid] (anbefales) eller IP-adresser for tilladte klienter i feltet _Tilladte klienter_.
+If you plan to run AdGuard Home on a **router within a small isolated network**, select the locally-served interface. The names can vary, but they usually contain the words `wlan` or `wlp` and have an address starting with `192.168.`. You should probably also add the loopback address as well, if you want software on the router itself to use AdGuard Home too.
+
+If you intend to run AdGuard Home on a **publicly accessible server,** you’ll probably want to select the _All interfaces_ option.
+
+:::warning
+
+At køre AdGuard Home på en offentligt tilgængelig server eksponerer den for internet og kan gøre den til et mål for DDoS-angreb. Gøres dette, læs afsnittene nedenfor om adgangsindstillinger samt hastigheds- og ressourcebegrænsninger.
+
+:::
+
+## Access settings
+
+:::note
+
+If your AdGuard Home is not accessible from the outside, you can skip this section.
+
+:::
+
+At the bottom of the _Settings_ → _DNS settings_ page you will find the _Access settings_ section. These settings allow you to either ban clients that are known to abuse your AdGuard Home instance or to enable the Allowlist mode. The Allowlist mode is recommended for public instances where the number of clients is known and all of the clients are able to use secure DNS.
+
+To enable the Allowlist mode, enter [ClientIDs][cid] (recommended) or IP addresses for allowed clients in the _Allowed clients_ field.
 
 [cid]: /adguard-home/clients#client-id
 
-## Deaktivering af alm. DNS
+## Disabling plain DNS
 
 :::note
 
-Hvis AdGuard Home ikke er tilgængelig udefra, kan dette afsnit overspringes.
+If your AdGuard Home is not accessible from the outside, you can skip this section.
 
 :::
 
-Er alle klienter, som anvender AdGuard Home, i stand til at anvende krypterede protokoller, er det en god idé at deaktivere alm. DNS eller at gøre den utilgængelig udefra.
+If all clients using your AdGuard Home are able to use encrypted protocols, it is a good idea to disable plain DNS or make it inaccessible from the outside.
 
-Ønskes alm. DNS-levering deaktiveret helt, kan dette gøres fra siden _Indstillinger_ → _Krypteringsindstillinger_.
+If you want to completely disable plain DNS serving, you can do so on the _Settings_ → _Encryption settings_ page.
 
-Ønskes alm. DNS begrænset til kun intern brug, stop AdGuard Home, redigér feltet `dns.bind_hosts` i opsætningsfilen, så det kun indeholder loopback-adresse(n/rne) og genstart dernæst AdGuard Home.
+If you want to restrict plain DNS to internal use only, stop your AdGuard Home, edit the `dns.bind_hosts` field in the configuration file to contain only the loopback address(es), and restart AdGuard Home.
 
-## Alm. DNS-frekvensbegrænsning
+## Plain-DNS ratelimiting
 
 :::note
 
-Hvis AdGuard Home ikke er tilgængelig udefra, kan dette afsnit overspringes.
+If your AdGuard Home is not accessible from the outside, you can skip this section.
 
 :::
 
-En standard alm. DNS-frekvensbegrænsning på 20 burde generelt være tilstrækkelig, men har man en liste over kendte klienter, kan man føje dem til hvidlisten og angive en strengere frekvensbegrænsning for andre klienter.
+:::warning
 
-## OS-tjenesteproblemer
+Indstillingerne for `dns.ratelimit` anvendes p.t. kun på almindelig DNS over UDP. Hastighedsbegrænsning for andre protokoller, såsom almindelig DNS over TCP, DNS-over-TLS, DNS-over-HTTPS og DNS-over-Quic, er endnu ikke implementeret. Se [problematik 8809][ratelimit-issue] for fremskridt.
 
-For at forhindre eskalering af privilegier gennem binær plantning er det vigtigt, at den mappe, hvori AdGuard Home er installeret, er tildelt korrekt ejerskab og tilladelser.
+:::
 
-Vi takker Go Compile for hjælpen med at skrive dette afsnit.
+The default plain-DNS ratelimit of 20 should generally be sufficient, but if you have a list of known clients, you can add them to the allowlist and set a stricter ratelimit for other clients.
+
+## Begrænsning af ressourceforbrug
+
+Indstillingen `dns.max_goroutines` begrænser, hvor mange indgående forespørgsler AdGuard Home behandler parallelt. Overstiger antallet af klienter denne værdi, forsinkes svar, og serveren kan blive langsommere.
+
+## OS service concerns
+
+In order to prevent privilege escalations through binary planting, it is important that the directory where AdGuard Home is installed to has proper ownership and permissions set.
+
+We thank Go Compile for assistance in writing this section.
 
 ### Unix (FreeBSD, Linux, macOS, OpenBSD)
 
-AdGuard Home-arbejdsmappen, der som standard er `/Applications/AdGuardHome` på macOS og `/opt/AdGuardHome` på andre Unix-systemer, såvel som selve binærfilen bør generelt have `root:root`-ejerskab og ikke kunne skrives til af andre end 'root'. Man kan tjekke dette med flg. kommando, og erstatte `/opt/AdGuardHome` med sin mappe og `/opt/AdGuardHome/AdGuardHome` med sin binære:
+AdGuard Home working directory, which is by default `/Applications/AdGuardHome` on macOS and `/opt/AdGuardHome` on other Unix systems, as well as the binary itself should generally have `root:root` ownership and not be writeable by anyone but `root`. You can check this with the following command, replacing `/opt/AdGuardHome` with your directory and `/opt/AdGuardHome/AdGuardHome` with your binary:
 
 ```sh
 ls -d -l /opt/AdGuardHome
 ls -l /opt/AdGuardHome/AdGuardHome
 ```
 
-Et rimeligt sikkert output burde se sådan ud:
+A reasonably secure output should look something like this:
 
 ```none
 drwxr-xr-x 4 root root 4096 Jan 1 12:00 /opt/AdGuardHome/
 -rwxr-xr-x 1 root root 29409280 Jan 1 12:00 /opt/AdGuardHome/AdGuardHome
 ```
 
-Bemærk manglen på skrivetilladelse for andre end "root", såvel som "root"-ejerskab. Er tilladelserne og/eller ejerskabet ikke er korrekte, eksekvér flg. kommandoer under `root`:
+Note the lack of write permission for anyone but `root` as well as `root` ownership. If the permissions and/or ownership are not correct, run the following commands under `root`:
 
 ```sh
 chmod 755 /opt/AdGuardHome/ /opt/AdGuardHome/AdGuardHome
@@ -90,25 +112,25 @@ chown root:root /opt/AdGuardHome/ /opt/AdGuardHome/AdGuardHome
 
 ### Windows
 
-Princippet er det samme på Windows: Sørg for, at AdGuard-hjemmemappen, typisk `C:\Program Files\AdGuardHome`, samt den binære `AdGuardHome.exe`, har de tilladelser, som kun tillader alm. brugere at læse og eksekvere/opliste dem.
+The principle is the same on Windows: make sure that the AdGuard Home directory, typically `C:\Program Files\AdGuardHome`, and the `AdGuardHome.exe` binary have the permissions that would only allow regular users to read and execute/list them.
 
-Fremadrettet planlægger vi at frigive Windows-builds som MSI-installationsfiler, hvilket sikrer, at dette udføres automatisk.
+In the future we plan to release Windows builds as MSI installer files that make sure that this is performed automatically.
 
-## Bekræft udgivelser {#verify-releases}
+## Verify releases {#verify-releases}
 
-Vi signerer de eksekverbare filer, vi bygger, så det kan bekræftes, at de er oprettet af os og ikke af nogen andre. En arkivfil vil indeholde en lille fil af typen `.sig` indeholdende signaturdataene. Udskifter nogen den binære fil i et arkiv, vil det stå klart, at det ikke er en officiel AdGuard-udgivelse.
+We sign the executable files that we build so that you can verify that they were created by us and not by anyone else. Inside an archive file, there is a small file with a `.sig` extension that contains the signature data. If someone replaces the binary file inside an archive, you’ll know it isn’t an official release from AdGuard.
 
-### Hvordan bekræftes det, at den eksekverbare fil er bygget af AdGuard? {#sådan-bekræftes-en-eksekverbar-fil}
+### How to verify that the executable file was built by AdGuard? {#how-to-verify-executable}
 
-1. Udpak AdGuard Home-arkivfilen.
+1. Unpack the AdGuard Home archive file.
 
-2. Importér den offentlige AdGuard Home-nøgle fra nøgleserveren. For **de seneste udgivelser**, kør:
+2. Import the AdGuard Home public key from the keyserver. For **current releases,** run:
 
    ```sh
    gpg --keyserver 'keys.openpgp.org' --recv-key '28645AC9776EC4C00BCE2AFC0FE641E7235E2EC6'
    ```
 
-   Ovenstående kommando vil vise noget i stil med:
+   The above command will print something similar to:
 
    ```none
    gpg: key 0FE641E7235E2EC6: public key "AdGuard <devteam@adguard.com>" imported
@@ -116,21 +138,21 @@ Vi signerer de eksekverbare filer, vi bygger, så det kan bekræftes, at de er o
    gpg:               imported: 1
    ```
 
-3. Bekræft.
+3. Verify.
 
-   - UNIX:
+   - On UNIX:
 
      ```sh
      gpg --verify AdGuardHome/AdGuardHome.sig
      ```
 
-   - Windows (PGP skal muligvis installeres):
+   - On Windows (you might need to install PGP):
 
      ```ps1
      gpg --verify AdGuardHome/AdGuardHome.exe.sig
      ```
 
-   Der vil ses noget i stil med:
+   You'll see something like this:
 
    ```none
    gpg: assuming signed data in 'AdGuardHome/AdGuardHome'
@@ -140,23 +162,24 @@ Vi signerer de eksekverbare filer, vi bygger, så det kan bekræftes, at de er o
    gpg: Good signature from "AdGuard <devteam@adguard.com>" [ultimate]
    ```
 
-   Tjek følgende:
+   Check the following:
 
-   - RSA-nøgle: Skal være `28645AC9776EC4C00BCE2AFC0FE641E7235E2EC6`;
-   - udstedernavn: Skal være `AdGuard`;
-   - E-mailadresse: Skal være `devteam@adguard.com`;
+   - RSA key: must be `28645AC9776EC4C00BCE2AFC0FE641E7235E2EC6`;
+   - issuer name: must be `AdGuard`;
+   - E-mail address: must be `devteam@adguard.com`;
 
-   Der kan også forekomme flg. advarsel:
+   There may also be the following warning:
 
    ```none
-   gpg: ADVARSEL: Nøglens bruger-ID er ikke certificeret med en betroet signatur!
-   gpg:          Der er ingen indikation af, at signaturen tilhører ejeren.
-   Primær nøgles fingeraftryk: 2864 5AC9 776E C4C0 0BCE  2AFC 0FE6 41E7 235E 2EC6
+   gpg: WARNING: The key's User ID is not certified with a trusted signature!
+   gpg:          There is no indication that the signature belongs to the owner.
+   Primary key fingerprint: 2864 5AC9 776E C4C0 0BCE  2AFC 0FE6 41E7 235E 2EC6
    ```
 
-### Reproduktion af AdGuard Home-builds {#reproducing-builds}
+### Reproducing AdGuard Home builds {#reproducing-builds}
 
-AdGuard Home anvender [reproducerbare builds][repr]. Se afsnittet `build-release.sh` i vores [build script-dokumentation][build].
+AdGuard Home uses [reproducible builds][repr]. See the `build-release.sh` section in our [build script documentation][build].
 
 [build]: https://github.com/AdguardTeam/AdGuardHome/tree/master/scripts
+[ratelimit-issue]: https://github.com/AdguardTeam/AdGuardHome/issues/8809
 [repr]: https://reproducible-builds.org/

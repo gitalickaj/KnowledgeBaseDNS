@@ -176,7 +176,7 @@ I afsnittet Avanceret findes tre muligheder, som kan tilpasses:
 - Blokér Firefox canary-domæne. Denne indstilling forhindrer Firefox i automatisk at skifte til sin DoH-opløser, når AdGuard DNS er sat som overordnet system DNS-tjeneste.
 - Log IP-adresser. Er denne indstilling aktiveret, registreres og vises IP-adresser knyttet til indgående DNS-forespørgsler i Forespørgselslog.
 
-### Adgangsindstillinger
+### Access settings
 
 Her kan adgangsmulighed til DNS-serveren håndteres via opsætning af flg. indstillinger:
 

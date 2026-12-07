@@ -378,6 +378,12 @@ Objektet `dns` opsætter DNS-serveren. Den har flg. egenskaber:
 
 - `ratelimit`: DDoS-beskyttelse, angiver hvor mange forespørgsler pr. sekund AdGuard Home skal håndtere. Alt derover droppes ubemærket. For at deaktivere, sæt til `0`, standard er `20`. Sikker at deaktivere, hvis DNS-server er utilgængelig fra internet.
 
+  :::note
+
+  Indstillingerne `ratelimit`, `ratelimit_subnet_len_ipv4`, `ratelimit_subnet_len_ipv6` og `ratelimit_whitelist` anvendes p.t. kun på almindelig DNS over UDP. Se [problematik 8809][8809] for fremskridt.
+
+  :::
+
 - `ratelimit_subnet_len_ipv4`: Undernetlængde for IPv4-adresser brugt til hastighedsbegrænsende forespørgsler. Standard er '24'.
 
 - `ratelimit_subnet_len_ipv4`: Undernetlængde for IPv4-adresser brugt til hastighedsbegrænsende forespørgsler. Standard er `56`.
@@ -828,6 +834,7 @@ Logindstillinger.
 
 Fjernes en post fra indstillingsfilen, nulstilles den til standardværdien. Slettes filen, nulstilles alle indstillinger til standardværdierne.
 
+[8809]: https://github.com/AdguardTeam/AdGuardHome/issues/8809
 [DDR]: https://www.ietf.org/archive/id/draft-ietf-add-ddr-06.html
 [DHCPv4]: /adguard-home/dhcp#dhcpv4-options
 [DHCPv6]: /adguard-home/dhcp#dhcpv6-options
@@ -836,11 +843,11 @@ Fjernes en post fra indstillingsfilen, nulstilles den til standardværdien. Slet
 [rfc6147]: https://datatracker.ietf.org/doc/html/rfc6147
 [tls-names]: https://pkg.go.dev/crypto/tls#pkg-constants
 
-## Nulstil webadgangskode {#password-reset}
+## Reset web password {#password-reset}
 
-Følg disse trin for at oprette en ny brugerkontoadgangskode:
+Please follow these steps to create a new password for your user account:
 
-1. Installér `htpasswd`. På Linux, installér værktøjspakken i stedet for Apache2 Web Server:
+1. Install `htpasswd`. On Linux, install the utility package instead of the Apache2 Web Server:
 
    - Ubuntu:
 
@@ -856,11 +863,11 @@ Følg disse trin for at oprette en ny brugerkontoadgangskode:
 
    - Windows:
 
-     Vælg den relevante [download][htpasswd], udpak den downloadede mappe, åbn en terminal, og gå til dens `bin`-mappe med kommandoen `chdir` og eksekvér dernæst `.\Htpasswd`. Bemærk majusklen “H” i Windows-versionen.
+     Choose the appropriate [download][htpasswd], extract the downloaded folder, open a terminal, navigate to its `bin` directory with the `chdir` command, and run `.\Htpasswd`. Note the capital “H” in the Windows version.
 
-   Andre versioner af `htpasswd` kan bruges, men **kun** såfremt de understøtter _bcrypt_-hashkryptering, hvilket udelukker f.eks. de fleste webbaserede `htpasswd`-generatorer.
+   Other versions of `htpasswd` could be used, but **only** if they support _bcrypt_ hash encryption, which rules out e.g. most web-hosted `htpasswd` generators.
 
-2. Brug værktøjet `htpasswd` til at generere en ny hash:
+2. Use the `htpasswd` utility to generate a new hash:
 
    - Ubuntu/Fedora:
 
@@ -874,11 +881,11 @@ Følg disse trin for at oprette en ny brugerkontoadgangskode:
         .\Htpasswd -B -C 10 -n -b <USERNAME> <PASSWORD>
         ```
 
-   Den vil printe `<USERNAME>:<HASH>` i terminalen.
+   It will print `<USERNAME>:<HASH>` to the terminal.
 
-3. Åbn `AdGuardHome.yaml` i en teksteditor med sudo-rettigheder.
+3. Open `AdGuardHome.yaml` in a text editor with sudo rights.
 
-   Find eget brugernavn i afsnittet `users:`, og indsæt værdien `<HASH>` for indstillingen `password`:
+   In the `users:` section, find your username and insert the `<HASH>` value for the `password` setting:
 
     ```yaml
     users:
@@ -886,25 +893,25 @@ Følg disse trin for at oprette en ny brugerkontoadgangskode:
         password: <HASH>
     ```
 
-4. Gem filen, og genstart AdGuard Home. Nu burde der kunne logges ind på webgrænsefladen med den nye adgangskode.
+4. Save the file and restart AdGuard Home. Now you should be able to log in to the web interface using your new password.
 
 [htpasswd]: https://httpd.apache.org/docs/current/platform/windows.html#down
 
-## Profilering med pprof {#pprof}
+## Profiling with pprof {#pprof}
 
-For at aktivere pprof skal `http.pprof.enabled` og `http.pprof.port` opsættes i YAML-opsætningsfilen og AdGuard Home dernæst genstartes. Nu kan profileringsoplysninger hentes via webbrowseren. F.eks. viser `http://localhost:[PORT]/debug/pprof/goroutine?debug=2` kaldsporet for hver kørende goroutine.
+To enable pprof, set `http.pprof.enabled` and `http.pprof.port` in the yaml configuration file and then restart AdGuard Home. Now you can get profiling information with your browser, for example `http://localhost:[PORT]/debug/pprof/goroutine?debug=2` will show the call trace of each running goroutine.
 
-Denne URL muliggør at se oplysninger om AdGuard Home-processens heap-forbrug: `http://localhost:[PORT]/debug/pprof/heap?debug=1`.
+This URL lets you see information about the heap usage of the AdGuard Home process: `http://localhost:[PORT]/debug/pprof/heap?debug=1`.
 
-Eller med `go tool pprof`:
+Or, with `go tool pprof`:
 
 ```sh
 go tool pprof -top http://localhost:6060/debug/pprof/heap
 ```
 
-For at se en liste over understøttede profiler, gå til `http://localhost:6060/debug/pprof/`.
+For a list of supported profiles go to `http://localhost:6060/debug/pprof/`.
 
-Alternativt kan filen blot downloades og analyseres senere:
+Alternatively, you may want to simply download the file and analyze it later:
 
 ```sh
 wget http://localhost:6060/debug/pprof/heap
