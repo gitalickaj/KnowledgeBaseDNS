@@ -63,6 +63,19 @@ Each of these servers provides a secure and reliable connection, but unlike the 
 | DNSCrypt, IPv4 | Provider: `2.dnscrypt.unfiltered.ns1.adguard.com` IP: `94.140.14.140:5443`| [Add to AdGuard](sdns://AQIAAAAAAAAAFlsyYTEwOjUwYzA6OjE6ZmZdOjU0NDMgtehE1rg6Pj4SaOtoH76nDePF-mjb1ogUHb8uwGay2volMi5kbnNjcnlwdC51bmZpbHRlcmVkLm5zMS5hZGd1YXJkLmNvbQ) |
 | DNSCrypt, IPv6 |  Provider: `2.dnscrypt.unfiltered.ns1.adguard.com` IP: `[2a10:50c0::1:ff]:5443`| [Add to AdGuard](sdns://AQIAAAAAAAAAF1syYTAwOjVhNjA6OjAxOmZmXTo1NDQzIIHQAtNqTKUMRzt0eWUP4S4CsyHLYThWKiCOQD39xV6UIjIuZG5zY3J5cHQuZGVmYXVsdC5uczIuYWRndWFyZC5jb20) |
 
+### AEU DNS
+
+[AEU DNS](https://aeu-dns.com/) is a free, no-logs encrypted DNS filtering forwarder operated in Europe. It supports DNS-over-HTTPS, DNS-over-TLS, DNS-over-QUIC and DNS-over-HTTP/3, validates DNSSEC, and blocks ads, trackers, phishing and malware at the DNS layer before a connection is made.
+
+The endpoints below are public and work without an account. A free profile adds per-device mTLS certificates, DoQ and DoH3, parental controls and per-profile rules. Every lookup is protected with mutual TLS and post-quantum hybrid key exchange (X25519MLKEM768), and Oblivious DoH separates the caller's identity from the query. No query logs are kept; the service runs on EU infrastructure under GDPR.
+
+| Protocol       | Address                                            |                |
+|----------------|----------------------------------------------------|----------------|
+| DNS-over-HTTPS | `https://dns.albhosting.eu/dns-query`              | [Add to AdGuard](adguard:add_dns_server?address=https://dns.albhosting.eu/dns-query&name=dns.albhosting.eu), [Add to AdGuard Mini](adguardmini:add_dns_server?address=https://dns.albhosting.eu/dns-query&name=dns.albhosting.eu), [Add to AdGuard VPN](adguardvpn:add_dns_server?address=https://dns.albhosting.eu/dns-query&name=dns.albhosting.eu) |
+| DNS-over-TLS   | `tls://dns.albhosting.eu`                          | [Add to AdGuard](adguard:add_dns_server?address=tls://dns.albhosting.eu&name=dns.albhosting.eu), [Add to AdGuard Mini](adguardmini:add_dns_server?address=tls://dns.albhosting.eu&name=dns.albhosting.eu), [Add to AdGuard VPN](adguardvpn:add_dns_server?address=tls://dns.albhosting.eu&name=dns.albhosting.eu) |
+
+DoQ and DoH3 are available with a free AEU DNS profile.
+
 ### 360 Secure DNS
 
 **360 Secure DNS** is a industry-leading recursive DNS service with advanced network security threat protection.
